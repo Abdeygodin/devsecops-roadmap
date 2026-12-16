@@ -54,6 +54,23 @@ async function run() {
     assert.equal(await page.locator('#p0-8').isVisible(), false);
     await page.locator('#agents a[href="#p0-8"]').click();
     await page.locator('#p0-8').waitFor();
+    await page.locator('.briefing a[href="#outlook"]').click();
+    await page.waitForURL('**/#outlook');
+    for (const id of ['ci-case', 'shadow-case']) {
+      const exercise = page.locator('#' + id);
+      await exercise.locator(':scope > summary').click();
+      await exercise.locator('.answer summary').press('Enter');
+      await exercise.locator('.answer p').waitFor();
+    }
+    await page.locator('#outlook a[href="#p1-6"]').click();
+    await page.locator('#p1-6').waitFor();
+    await page.locator('#p1-6 a[href="#outlook"]').click();
+    await page.waitForURL('**/#outlook');
+    await page.locator('#outlook a[href="#s1-8"]').click();
+    await page.locator('#s1-8').waitFor();
+    await page.fill('#snavSearch', 'shadow ai');
+    await page.locator('#s1-8.search-hit').waitFor();
+    await page.keyboard.press('Escape');
     await page.keyboard.press('/');
     await page.keyboard.type('sandbox');
     await page.locator('#p1-10.search-hit').waitFor();
@@ -65,10 +82,13 @@ async function run() {
     await page.locator('[data-track="all"]').click();
     await page.locator('.controls button').first().click();
     assert.equal(await page.locator('.phase.open').count(), 12);
-    for (const width of [320, 375, 720, 768, 1024, 1440]) {
+    for (const width of [320, 375, 720, 721, 768, 1024, 1151, 1440]) {
       await page.setViewportSize({width, height: 830});
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      const rows = await page.locator('.briefing a').evaluateAll(links =>
+        new Set(links.map(link => link.offsetTop)).size);
+      assert.equal(rows, width <= 720 ? 3 : width <= 1150 ? 2 : 1, 'Navigation at width ' + width);
       assert.equal(await page.evaluate(() => {
         const h = document.querySelector('h1');
         return h.offsetHeight < parseFloat(getComputedStyle(h).lineHeight) * 2.1;

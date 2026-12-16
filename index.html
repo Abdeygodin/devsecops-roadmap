@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DevSecOps Roadmap 2026 · от первого API до безопасности ИИ-агентов</title>
-<meta name="description" content="Открытая дорожная карта на русском. От Python и AppSec до защиты CI/CD, Kubernetes, цепочки поставки и ИИ-агентов. Практика, источники и чек-лист.">
-<meta property="og:title" content="DevSecOps Roadmap 2026 · декабрь">
-<meta property="og:description" content="12 этапов, один учебный сервис и практикум по безопасности ИИ-агентов.">
-<meta property="og:type" content="website">
+<meta name="description" content="Путь от Python и AppSec до защиты CI/CD, Kubernetes, цепочки поставки и ИИ-агентов. Прогноз на 2027 год, практикумы и проверка навыков.">
+<meta property="og:title" content="DevSecOps Roadmap · декабрь 2026 и прогноз на 2027 год">
+<meta property="og:description" content="12 этапов, один учебный сервис, разбор сбоя CI и практикум по безопасности ИИ-агентов.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +144,7 @@ body::after {
 
 .briefing {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -161,6 +160,9 @@ body::after {
 .briefing-item .value.info { color: var(--info); }
 .briefing-item .value.warn { color: var(--warn); }
 .briefing-item .value.purple { color: var(--purple); }
+@media (max-width: 1150px) {
+  .briefing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .author-block {
   border: 1px solid var(--line);
@@ -228,6 +230,8 @@ body::after {
   font-size: 12px; color: var(--accent); letter-spacing: 0.15em; transform: translateY(-50%);
 }
 
+#outlook::before { content: '// outlook.md'; color: var(--warn); }
+#outlook h3 { color: var(--warn); }
 .how-to-use-grid, .strategy-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
@@ -1177,7 +1181,9 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
 .exercise p, .exercise blockquote, .exercise pre { margin: 0 16px 16px; max-width: 90ch; }
 .exercise pre { color: var(--info); white-space: pre-wrap; }
 .exercise blockquote { border-left: 2px solid var(--info); padding-left: 16px; color: var(--text-bright); }
-.evidence { color: var(--text-dim); font-size: 13px; }
+.evidence { color: var(--text-dim); font-size: 13px; line-height: 1.7; }
+.evidence strong { color: var(--text-bright); font-weight: 500; }
+.exercise .answer { margin: 0 16px 16px; border-left: 2px solid var(--accent); }
 .faq-a-inner { font-size: 14px; line-height: 1.7; }
 .faq-q::marker { color: var(--accent); }
 #checklist h3 { margin: 20px 0 12px; font-size: 16px; color: var(--text-bright); }
@@ -1194,7 +1200,6 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
   .timeline-labels, .ascend-timeline-labels { font-size: 10px; letter-spacing: 0; }
   .briefing { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .briefing-item { padding: 12px 8px; }
-  .briefing-item:last-child { grid-column: 1 / -1; }
   .briefing-item .label { font-size: 10px; letter-spacing: 0.05em; }
   .briefing-item .value { font-size: 14px; }
   .tools-section h2, .faq-section h2, .spec-matrix h2, .final-checklist h2, .ascend-intro h2 { font-size: 19px; }
@@ -1264,7 +1269,7 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
 <header class="header">
   <div class="header-meta">
     <span><span class="blink" aria-hidden="true">●</span> public edition · RU / INTL</span>
-    <span class="version-tag">v2.0 · 17.12.2026</span>
+    <span class="version-tag">v2.1 · 17.12.2026</span>
   </div>
   <h1 class="title">
     devsec<span class="accent">ops</span><br>
@@ -1278,9 +1283,10 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
   <nav class="briefing" aria-label="Быстрый переход">
     <a class="briefing-item" href="#start"><span class="label">01 / P0–P6</span><span class="value accent">С чего начать</span></a>
     <a class="briefing-item" href="#agents"><span class="label">02 / практика</span><span class="value info">ИИ-агенты</span></a>
-    <a class="briefing-item" href="#tools"><span class="label">03 / стек</span><span class="value purple">Инструменты</span></a>
-    <a class="briefing-item" href="#growth"><span class="label">04 / M1–S2</span><span class="value warn">После Junior</span></a>
-    <a class="briefing-item" href="#final-gate"><span class="label">05 / прогресс</span><span class="value accent">Чек-лист <span id="quickCount"></span></span></a>
+    <a class="briefing-item" href="#outlook"><span class="label">03 / прогноз</span><span class="value warn">ИИ в 2027</span></a>
+    <a class="briefing-item" href="#tools"><span class="label">04 / стек</span><span class="value purple">Инструменты</span></a>
+    <a class="briefing-item" href="#growth"><span class="label">05 / M1–S2</span><span class="value info">После Junior</span></a>
+    <a class="briefing-item" href="#final-gate"><span class="label">06 / прогресс</span><span class="value accent">Чек-лист <span id="quickCount"></span></span></a>
   </nav>
 </header>
 <section class="author-block">
@@ -1375,9 +1381,68 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
     почему одного обещания модели недостаточно.</p>
     <pre><code>python3 -B -m unittest discover -s labs/agent-policy -v</code></pre>
   </details>
-  <p class="evidence">В <a href="https://survey.stackoverflow.co/2026/ai/data" target="_blank" rel="noopener noreferrer">опросе Stack Overflow 2026</a> среди 17 464 ответивших
-    65,9% выбрали помощников или агентов для кода, 26,2% — агентов или автоматизированные процессы.
-    Варианты пересекаются. Эти цифры относятся ко всей выборке, включая специалистов других направлений.</p>
+  <p class="evidence">В <a href="https://github.com/Abdeygodin/devsecops-roadmap/tree/main/analysis" target="_blank" rel="noopener noreferrer">выборке Stack Overflow 2026</a>
+    об использовании ИИ на работе сообщили <strong>326 из 385</strong> ответивших DevOps-инженеров (84,7%).
+    Вариант «агенты или автоматизированные процессы» отметили 104 (27,0%). Степень автономности неизвестна.</p>
+</section>
+
+<section class="strategy" id="outlook">
+  <h2>Что практиковать в 2027 году</h2>
+  <p class="intro">Прогноз для DevSecOps — агенты чаще будут разбирать сбои и готовить изменения в CI.
+    Инженеру понадобится проверять их выводы, ограничивать доступ к данным и решать, когда остановить выпуск.</p>
+  <div class="strategy-grid">
+    <div class="strategy-block">
+      <h3>01 / диагностика</h3>
+      <p>Попроси агента связать ошибку с конкретным изменением. Сверь ответ с
+      <a href="#p1-6">логами и метриками</a>. Подтверди причину повторным запуском.
+      Сравни <a href="#m3-10">время до проверенного исправления</a> с агентом и без него.</p>
+    </div>
+    <div class="strategy-block">
+      <h3>02 / теневой ИИ</h3>
+      <p>Реестр лицензий может не учитывать личные аккаунты и локальные модели.
+      Анонимно спроси команду, для каких задач не хватает разрешённых инструментов.
+      Подбери <a href="#ru-4">допустимые данные</a> и <a href="#s1-8">согласуй доступ</a>.</p>
+    </div>
+    <div class="strategy-block">
+      <h3>03 / смена модели</h3>
+      <p>Команда хочет сократить расходы. Прогони <a href="#p3-16">одни и те же тесты</a> на обеих версиях.
+      Сравни стоимость принятого результата и ложные отказы. При нарушении прав
+      <a href="#s2-5">отмени переход</a>.</p>
+    </div>
+  </div>
+  <details class="exercise" id="ci-case">
+    <summary>Разбор сбоя CI · проверь диагноз агента</summary>
+    <p>После изменения конфигурации учебная проверка готовности API перестала проходить.
+    Агент предлагает увеличить тайм-аут запуска с 5 до 30 секунд. Найди в журнале два факта,
+    проверь гипотезу и предложи минимальное изменение. У агента есть только этот фрагмент.</p>
+    <pre><code>10:00:00  diff    APP_PORT=8080 → APP_PORT=8081
+10:00:02  app     listening on 127.0.0.1:8081
+10:00:03  probe   GET 127.0.0.1:8080/ready → connection refused
+10:00:05  ci      readiness timeout</code></pre>
+    <details class="answer">
+      <summary>Сверить решение</summary>
+      <p>Сервис слушает 8081, проверка обращается к 8080. На том же стенде проверь оба адреса после запуска.
+      Если на 8081 получен HTTP 200, а на 8080 соединение отклонено, сверь порт с контрактом сервиса.
+      Если контракт требует 8080, верни прежнее значение APP_PORT. Повтори CI с исходным тайм-аутом.
+      Если оба адреса недоступны, данных для такого вывода пока мало.</p>
+    </details>
+  </details>
+  <details class="exercise" id="shadow-case">
+    <summary>Теневой ИИ · сколько человек пользуется инструментами</summary>
+    <p>В учебной команде 40 человек и 12 корпоративных лицензий. В анонимном опросе за последний месяц
+    22 человека сообщили, что применяли ИИ в работе, 8 ответили «нет», 10 пропустили вопрос.
+    Что можно сказать о всей команде и использовании личных аккаунтов?</p>
+    <details class="answer">
+      <summary>Сверить расчёт</summary>
+      <p>Среди ответивших доля составляет 22 из 30 (73,3%). Если ответы точны, в команде ИИ применяли
+      от 22 до 32 человек (55–80%). Большинство получается даже без предположений о пропусках.
+      Из разницы между числом пользователей и лицензий нельзя вычислить число личных аккаунтов.
+      Возможны бесплатные инструменты, локальные модели и общие сервисы. Спроси отдельно о способах доступа.</p>
+    </details>
+  </details>
+  <p class="evidence">В опросе Stack Overflow 2026 <strong>116 из 271</strong> ответивших DevOps-инженеров ожидали чаще применять ИИ для анализа данных и логов.
+    В вопросе об эксплуатации и развёртывании рабочих систем этот вариант выбрали <strong>83 из 268</strong>.
+    <a href="https://github.com/Abdeygodin/devsecops-roadmap/tree/main/analysis" target="_blank" rel="noopener noreferrer">Ответы по ролям, прогнозы и расчёт</a>.</p>
 </section>
 
 <section class="track-section">
@@ -1591,7 +1656,8 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
               <div class="module-desc">
                 Выбери одну систему. Для PR оставь чтение кода и тесты в одноразовом окружении без секретов. Для релиза
                 выдели защищённое задание с отдельными правами. В Actions закрепляй сторонние действия полным проверенным
-                SHA. В привилегированном pull_request_target не запускай код из PR. <a
+                SHA. В привилегированном pull_request_target не запускай код из PR. Убедись, что PR от агента,
+                запущенного вне IDE, проходит те же обязательные проверки и требует независимого одобрения. <a
                 href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener
                 noreferrer">Рекомендации GitHub</a>.
               </div>
@@ -1614,6 +1680,7 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
                 Запиши структурированное событие с request ID, версией сервиса, идентификатором субъекта, решением и
                 причиной. Используй учебные идентификаторы без токенов, текста заявок и персональных данных. Свяжи логи с метриками Prometheus,
                 дашбордом Grafana и трассировкой OpenTelemetry. Вызови тестовое оповещение.
+                В <a href="#outlook">задаче про сбой CI</a> сверь диагноз ИИ с журналом и проверь его на стенде.
               </div>
               <div class="module-tags"><span class="tag">prometheus</span><span class="tag">grafana</span><span class="tag">loki</span></div>
             </div>
@@ -2317,8 +2384,9 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
               <div class="module-title">Практика защиты данных</div>
               <div class="module-desc">
                 Сопоставь шифрование диска, БД и отдельных полей с моделью угроз. Задай сроки хранения, правила удаления
-                и ротации ключей. Проверь, какие данные попали в трассировки, векторный индекс, кэш и память агента. На
-                стенде используй только вымышленные записи.
+                и ротации ключей. На вымышленных записях проверь, что попадёт в трассировки, индекс, кэш и память агента.
+                Для разбора сбоя подготовь минимальный фрагмент журнала. Удали токены, имена и текст заявок.
+                Проверь, что по оставшимся событиям можно восстановить причину сбоя.
               </div>
               <div class="module-tags"><span class="tag">pii</span><span class="tag">kms</span><span class="tag">retention</span></div>
             </div>
@@ -2505,7 +2573,8 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
               <div class="module-desc">
                 Возьми свежие вакансии DevSecOps, AppSec и Platform Security для своего региона и уровня. Сохрани ссылку,
                 дату, обязанности, обязательные и желательные навыки. Различай разработку с ИИ, защиту ИИ-продукта и
-                простое упоминание ИИ работодателем. Под каждую повторяющуюся задачу подбери пример из портфолио.
+                простое упоминание ИИ работодателем. Если ИИ не упомянут, отметь «неизвестно». На интервью уточни,
+                какие задачи разрешено делегировать и кто проверяет изменения. Подбери пример из портфолио.
               </div>
               <div class="module-tags"><span class="tag ru">ru</span><span class="tag">hiring</span></div>
             </div>
@@ -3201,9 +3270,10 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
               <div class="module-num">M3.10</div>
               <div class="module-title">Оценка пользы ИИ-агентов</div>
               <div class="module-desc">
-                Возьми сопоставимые задачи с агентом и без него. Чередуй порядок, раздели по сложности и версии модели.
-                Учитывай время до принятия, доработки, стоимость, ложные отказы и дефекты после выпуска. Определи условия
-                остановки пилота заранее. Правила доступа проходят отдельную проверку независимо от выигрыша во времени.
+                Проверь <a href="#outlook">прогноз на 2027 год</a> на сопоставимых сбоях CI. Чередуй разбор с агентом и
+                без него, учитывай сложность и версию модели. Сравни время до подтверждённого исправления, доработки,
+                ложные отказы и дефекты после выпуска. Раздели затраты на все попытки и ревью на число принятых решений.
+                Заранее задай критерии остановки. Нарушение прав останавливает пилот.
               </div>
               <div class="module-tags"><span class="tag ai">агенты</span><span class="tag">metrics</span><span class="tag">pilot</span></div>
             </div>
@@ -3313,14 +3383,16 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
             </div>
             <div class="module" id="s1-8" tabindex="-1">
               <div class="module-num">S1.8</div>
-              <div class="module-title">Допуск агентов к рабочим системам</div>
+              <div class="module-title">Теневой ИИ и допуск агентов к рабочим системам</div>
               <div class="module-desc">
-                Веди реестр агентов по владельцу, классу данных, поставщику, региону обработки, правам и сроку пересмотра.
-                Раздели чтение, подготовку изменений и выполнение. Для критических операций потребуй независимого
-                подтверждения и возможность немедленно остановить выполнение. Проверь аварийную работу без поставщика.
+                Сравни анонимный опрос о задачах с перечнем разрешённых инструментов. Не собирай переписки и имена.
+                Выбери одну задачу без подходящего инструмента, предложи разрешённый способ и повтори опрос.
+                Для каждого агента запиши владельца, класс данных, поставщика, регион обработки, права и дату пересмотра.
+                Раздели чтение, подготовку и выполнение. Для критических действий проверь независимое подтверждение,
+                аварийную остановку и работу без поставщика.
                 <a href="https://genai.owasp.org/resource/agent-control-standard-acs/" target="_blank" rel="noopener noreferrer">OWASP Agent Control Standard</a>.
               </div>
-              <div class="module-tags"><span class="tag ai">агенты</span><span class="tag">governance</span></div>
+              <div class="module-tags"><span class="tag ai">агенты</span><span class="tag">shadow AI</span><span class="tag">governance</span></div>
             </div>
           </div>
 
@@ -3396,8 +3468,9 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
               <div class="module-title">Зависимость от поставщика ИИ</div>
               <div class="module-desc">
                 Проведи учение с недоступным API модели или отозванным инструментом. Назначь, какие операции остановить и
-                какие передать человеку. Для замены провайдера повтори проверку обработки данных, изоляции и качества.
-                Зафиксируй время восстановления и стоимость перехода.
+                какие передать человеку. При смене провайдера или модели повтори проверку обработки данных и изоляции.
+                Сравни версии на <a href="#p3-16">эталонных задачах</a>, включая ошибки и повторные вызовы.
+                Отрепетируй возврат на прежнюю версию. Зафиксируй время восстановления и полную стоимость перехода.
               </div>
               <div class="module-tags"><span class="tag ai">агенты</span><span class="tag">resilience</span></div>
             </div>
@@ -3480,6 +3553,9 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
   </details>
   <details class="faq-item"><summary class="faq-q">Когда подключать ИИ-агента?</summary>
     <div class="faq-a-inner">Уже в P0 можно попросить план или тест. Сначала зафиксируй, что должно получиться. До запуска с правом записи ограничь рабочую среду. Не передавай исходники и данные работодателя в несогласованный сервис.</div>
+  </details>
+  <details class="faq-item"><summary class="faq-q">Как оценить использование ИИ, если о нём не принято говорить?</summary>
+    <div class="faq-a-inner">В <a href="https://github.com/Abdeygodin/devsecops-roadmap/tree/main/analysis" target="_blank" rel="noopener noreferrer">опросе Stack Overflow 2026</a> 804 участника разных профессий сообщили, что их организация не использует ИИ. При этом 169 из них сами применяли ИИ на работе. Причины неизвестны. Спроси команду анонимно о задачах за последний месяц и доступных инструментах. Укажи число ответивших и пропуски отдельно. Пример — <a href="#s1-8">S1.8</a>.</div>
   </details>
   <details class="faq-item"><summary class="faq-q">Что делать, если на работе запрещены модели?</summary>
     <div class="faq-a-inner">Используй записанные примеры вызовов и локальные тесты из <a href="#agents">практикума</a>. Они проверяют политику приложения. Качество конкретной модели можно оценить только на отдельных разрешённых прогонах.</div>
@@ -3646,7 +3722,7 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
       <div class="check-row">
         <label class="check-label">
           <input type="checkbox" class="check-item" data-checkid="39">
-          <span class="check-text">Сравниваю evals по реальным действиям и ложным отказам, включая повтор вызова.</span>
+          <span class="check-text">При смене модели сверяю реальные действия, ложные отказы и результат повторного вызова.</span>
         </label>
         <a href="#p3-16" aria-label="Открыть модуль P3.16">P3.16</a>
       </div>
@@ -3846,7 +3922,7 @@ section[id], .module, .tool-list li, .search-empty { scroll-margin-top: 76px; }
 </section>
 
 <div class="foot">
-  // <a href="https://github.com/Abdeygodin/devsecops-roadmap">github.com/Abdeygodin/devsecops-roadmap</a> · v2.0 · 17.12.2026<br>
+  // <a href="https://github.com/Abdeygodin/devsecops-roadmap">github.com/Abdeygodin/devsecops-roadmap</a> · v2.1 · 17.12.2026<br>
   // <a href="https://github.com/Abdeygodin/devsecops-roadmap/blob/main/REVIEW.md">Разбор изменений и источники</a> · <a href="https://github.com/Abdeygodin/devsecops-roadmap/issues">Предложить правку</a>
 </div>
 
